@@ -3,9 +3,14 @@
     "name": "RNCourse",
     "slug": "RNCourse",
     "version": "1.0.0",
+    "scheme": "rncourse",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
     "ios": {
       "supportsTablet": true
     },
