@@ -20,13 +20,15 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Home</Text>
 
-      <Text style={styles.info}>Product ID: {productId}</Text>
+  <Pressable style={styles.button} onPress={()=> router.push({ pathname:'/signup', params:{productId}})} >
+        <Text style={styles.buttonText}>Sign Up</Text>
+      </Pressable> 
+    
 
-      <Pressable style={styles.button} onPress={openProduct} >
+      {/* <Pressable style={styles.button} onPress={openProduct} >
         <Text style={styles.buttonText}>View Product</Text>
-      </Pressable>
+      </Pressable> */}
     </View>
   );
 }

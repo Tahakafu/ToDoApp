@@ -5,6 +5,7 @@ import { useEffect,useState } from 'react';
 export default function ProductDetails() {
 const router = useRouter()
 const [product,setProduct] = useState(null)
+const [error,setError] = useState(null)
 const {productId} = useLocalSearchParams()
 const url= `https://dummyjson.com/products/${productId}`
   function goBack() {
@@ -12,10 +13,11 @@ const url= `https://dummyjson.com/products/${productId}`
   }
 async function getProduct()
 {
+setError(null)
 try {
 const respone = await fetch(url)
 if(!respone.ok){
-throw new Erorr(`Http Error ${respone.status} `)
+throw new Error(`Http Error ${respone.status} `)
 }
 const data = await respone.json()
 setProduct(data)
@@ -24,6 +26,7 @@ console.log(respone.status)
 }
 catch(erorr)
 {
+setError(erorr.message)
 console.log(erorr.message)
 }
 }
@@ -38,12 +41,19 @@ useEffect(()=>{getProduct()}
         Product ID: {productId}
       </Text>
     {
-        product? <Text>{product.price}</Text> : <Text>loading ...</Text>
+        product? ( 
+        <View>
+        <Text>{product.price}</Text>
+         <Text>{product.description}</Text>
+          </View>
+        ) 
+         : error? (
+            <Text>{error}</Text>
+         )
+         :  <Text>loading ...</Text>
     }
 
-  {
-        product? <Text>{product.description}</Text> : <Text>loading ...</Text>
-}
+
    <Pressable style={styles.button} onPress={()=>router.back()}>
     <Text>Go Back</Text>
     </Pressable>
